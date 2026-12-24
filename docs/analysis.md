@@ -55,12 +55,12 @@ prediction for a small share of pairs (coverage below 100%).
 Use **SVD (50 factors, 20 epochs, lr 0.005, reg 0.02)**. It has the lowest test and
 cross-validated RMSE, full coverage and low training cost.
 
-**Current registry state.** The sweep registered this model as version 1 of
-`movie-rating-model`. The DAG runs that followed registered later versions from the
-`movie-rating-prediction` experiment, which trains the 100-factor configuration from
-the lab specification, so the latest of those is now in Production and version 1 is
-Archived. The two configurations are tied within fold-to-fold variation. To serve
-the 50-factor model, move version 1 back to Production, or change the DAG settings.
+**Current registry state.** In the Docker Compose run shown in the screenshots,
+the DAG ran first and registered versions 1 and 2 (100 factors, as set in the lab
+specification). The sweep then registered this 50-factor model as version 3, which
+is now in Production; versions 1 and 2 are Archived. A later DAG run would register
+a new version from the `movie-rating-prediction` experiment and move it to
+Production. The two configurations are tied within fold-to-fold variation.
 
 ## 5. Limitations and Next Steps
 
@@ -88,5 +88,5 @@ the 50-factor model, move version 1 back to Production, or change the DAG settin
 ### Airflow: DAG runs
 ![DAG](screenshots/airflow_dag.png)
 
-Airflow screenshots come from a local Airflow 2.8.0 install (SQLite), not from the
-Docker Compose stack.
+All screenshots, MLflow and Airflow, come from the Docker Compose stack (MLflow 2.9.2,
+Airflow 2.8.0 with LocalExecutor and PostgreSQL).
