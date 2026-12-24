@@ -51,6 +51,7 @@ dag = DAG(
     schedule_interval='@weekly',  # Or '0 0 * * 0' for every Sunday
     start_date=datetime(2024, 1, 1),
     catchup=False,
+    max_active_runs=1,  # runs share /tmp/airflow_ml_pipeline and the dataset download
     tags=['ml', 'training', 'movie-rating'],
 )
 

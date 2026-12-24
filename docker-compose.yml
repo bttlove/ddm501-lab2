@@ -1,9 +1,7 @@
 # DDM501 - Lab 2: MLflow + Airflow
 
 x-airflow-common: &airflow-common
-  build:
-    context: .
-    dockerfile: docker/airflow.Dockerfile
+  # Built once by airflow-init; three services building the same tag race on export
   image: ddm501-airflow:2.8.0
   user: "${AIRFLOW_UID:-50000}:0"
   environment: &airflow-env
@@ -53,6 +51,9 @@ services:
 
   airflow-init:
     <<: *airflow-common
+    build:
+      context: .
+      dockerfile: docker/airflow.Dockerfile
     depends_on:
       postgres:
         condition: service_healthy
