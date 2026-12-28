@@ -1,5 +1,7 @@
 # Lab 2: ML Pipeline & Experiment Tracking
 
+Course: DDM501
+
 ## Overview
 
 Build reproducible ML pipelines with MLflow experiment tracking and Airflow workflow orchestration for the movie rating prediction system.
@@ -42,6 +44,13 @@ pip install -r requirements.txt
 scikit-surprise is compiled from source, so a C++ compiler is required
 (Xcode Command Line Tools, build-essential, or Microsoft C++ Build Tools).
 MovieLens 100K is downloaded automatically on first use.
+
+If the download fails on Windows with `CERTIFICATE_VERIFY_FAILED`, point Python at the
+`certifi` certificates and run the command again. Do not turn certificate checking off.
+
+```powershell
+$env:SSL_CERT_FILE = python -m certifi
+```
 
 ## Run Locally
 

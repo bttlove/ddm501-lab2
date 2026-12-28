@@ -10,7 +10,7 @@ This module handles:
 """
 
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import matplotlib
 
@@ -20,8 +20,6 @@ import mlflow
 import numpy as np
 import matplotlib.pyplot as plt
 from surprise import accuracy
-
-from pipeline.config import ARTIFACTS_DIR
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
