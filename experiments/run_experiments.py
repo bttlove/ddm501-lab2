@@ -11,12 +11,11 @@ Usage:
 
 import logging
 from typing import Dict, Any, List
-import json
 from datetime import datetime
 
 import mlflow
 
-from pipeline.config import EXPERIMENT_CONFIGS, MLFLOW_EXPERIMENT_NAME
+from pipeline.config import EXPERIMENT_CONFIGS
 from pipeline.data_ingestion import load_and_split
 from pipeline.training import train_model, setup_mlflow
 from pipeline.evaluation import evaluate_model

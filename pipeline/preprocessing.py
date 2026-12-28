@@ -14,7 +14,7 @@ This file is PROVIDED - no TODOs required.
 """
 
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import numpy as np
 

@@ -26,6 +26,8 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator, BranchPythonOperator
 from airflow.operators.dummy import DummyOperator
 
+from pipeline.config import AIRFLOW_DAG_ID, AIRFLOW_SCHEDULE
+
 # =============================================================================
 # Default Arguments
 # =============================================================================
@@ -41,14 +43,11 @@ default_args = {
 # =============================================================================
 # DAG Definition
 # =============================================================================
-# DAG configuration
-#
-
 dag = DAG(
-    'movie_rating_training',
+    AIRFLOW_DAG_ID,
     default_args=default_args,
     description='ML Training Pipeline for Movie Rating Prediction',
-    schedule_interval='@weekly',  # Or '0 0 * * 0' for every Sunday
+    schedule_interval=AIRFLOW_SCHEDULE,
     start_date=datetime(2024, 1, 1),
     catchup=False,
     max_active_runs=1,  # runs share /tmp/airflow_ml_pipeline and the dataset download
@@ -302,7 +301,7 @@ t_cleanup = PythonOperator(
 
 
 # =============================================================================
-# DAG configuration
+# Task Dependencies
 # =============================================================================
 
 t_load_data >> t_preprocess >> t_train >> t_evaluate >> t_decide
