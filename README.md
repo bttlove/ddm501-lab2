@@ -5,6 +5,13 @@
 Build reproducible ML pipelines with MLflow experiment tracking and Airflow workflow orchestration for the movie rating prediction system.
 
 
+## Team
+
+- Lê Trung Dũng
+- Lâm Quốc Đạt
+- Hoàng Phi Hải
+- Bùi Tiến Thịnh
+
 ## Results
 
 Best model: SVD (50 factors, 20 epochs), test RMSE 0.9348, MAE 0.7377.
@@ -69,12 +76,21 @@ docker compose up -d --build
 Airflow UI: http://localhost:8080 (admin / admin, local use only).
 Unpause `movie_rating_training`, then trigger it.
 
+Run the 9 experiments against the same MLflow server (Bash or PowerShell, from the
+repository root):
+
+```bash
+docker compose run --rm -v "${PWD}:/workspace" -w /workspace airflow-scheduler python -m experiments.run_experiments
+```
+
+This overwrites `experiment_report.md` with the new run and registers its best model.
+
 ## Pipeline
 
 | Stage | Module | Notes |
 |---|---|---|
 | Ingestion | `data_ingestion.py` | 80/20 split, fixed seed 42 |
-| Validation | `preprocessing.py` | the DAG fails if validation fails |
+| Validation | `preprocessing.py` | the DAG and `run_pipeline` stop if validation fails |
 | Training | `training.py` | logs parameters, training time, pickle and pyfunc model |
 | Evaluation | `evaluation.py` | RMSE, MAE, MSE, MAPE, coverage, two plots |
 | Registry | `registry.py` | lowest RMSE is registered and moved to Production |

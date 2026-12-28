@@ -181,10 +181,30 @@ class TestPipelineIntegration:
     
     @pytest.mark.slow
     def test_full_pipeline(self):
-        """Test running the complete pipeline."""
-        # This test is marked as slow and can be skipped in quick test runs
-        # pytest tests/ -v -m "not slow"
-        pass
+        """Run every stage on a tiny model. Skip with: pytest -m "not slow"."""
+        from pipeline.run_pipeline import run_pipeline
+
+        results = run_pipeline(model_type="svd", n_factors=5, n_epochs=1)
+
+        assert results["status"] == "completed"
+        assert results["stages"]["training"]["run_id"]
+        metrics = results["stages"]["evaluation"]["metrics"]
+        assert 0 < metrics["mae"] <= metrics["rmse"] < 1.5
+
+    def test_invalid_data_stops_before_training(self):
+        """Data that fails validation must never reach training."""
+        from pipeline.run_pipeline import run_pipeline
+
+        with patch("pipeline.run_pipeline.setup_mlflow"), \
+                patch("pipeline.run_pipeline.load_and_split",
+                      return_value=(MagicMock(), [], {})), \
+                patch("pipeline.run_pipeline.preprocess_data",
+                      return_value={"preprocessing_successful": False}), \
+                patch("pipeline.run_pipeline.train_model") as train:
+            with pytest.raises(ValueError, match="Data validation failed"):
+                run_pipeline()
+
+        train.assert_not_called()
 
 
 if __name__ == "__main__":

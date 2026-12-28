@@ -89,4 +89,7 @@ Production. The two configurations are tied within fold-to-fold variation.
 ![DAG](screenshots/airflow_dag.png)
 
 All screenshots, MLflow and Airflow, come from the Docker Compose stack (MLflow 2.9.2,
-Airflow 2.8.0 with LocalExecutor and PostgreSQL).
+Airflow 2.8.0 with LocalExecutor and PostgreSQL). `experiment_report.md` was generated
+by an earlier run of the same sweep (09:54, best run `0f9be5d3...`), and the screenshots
+show the Docker run (10:49, best run `a23e7939...`). RMSE and MAE are the same in both
+because seeds are fixed; run IDs and training times differ.

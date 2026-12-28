@@ -139,7 +139,8 @@ def generate_experiment_report(
     1. Summary statistics
     2. Table of all experiments with metrics
     3. Best performing model details
-    4. Recommendations
+
+    The analysis and recommendation are written by hand in docs/analysis.md.
     
     Args:
         results: List of experiment results

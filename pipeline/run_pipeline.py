@@ -74,8 +74,11 @@ def run_pipeline(
         # Stage 3: Preprocessing
         logger.info("\n[Stage 3/5] Preprocessing data...")
         preprocess_report = preprocess_data(trainset, testset)
+        # Same rule as the DAG: never train on data that failed validation
+        if not preprocess_report["preprocessing_successful"]:
+            raise ValueError(f"Data validation failed: {preprocess_report}")
         results["stages"]["preprocessing"] = {
-            "status": "success" if preprocess_report["preprocessing_successful"] else "warning",
+            "status": "success",
             "report": preprocess_report
         }
         
